@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Jeffrey x AceBet — Official Offer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1: #f5efe0;
+    --leaf-deep: #1f4d2b;
+    --leaf-mid: #2f6b3b;
+    --leaf-light: #5a8a3a;
+    --palm-shadow: #133621;
+    --bark: #5b3a1e;
+    --bark-deep: #3a2412;
+    --bark-soft: #8b5e34;
+    --cream: #fbf6e8;
+    --ink: #2a1d10;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; background: var(--bg-1); }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ===== OCEAN / ISLAND BACKGROUND ===== */
+  .scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .scene svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(91,58,30,0.04) 0px, transparent 2px),
+      radial-gradient(circle at 70% 60%, rgba(31,77,43,0.04) 0px, transparent 2px);
+    background-size: 7px 7px, 11px 11px;
+    z-index: 3;
+    opacity: 0.6;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 14px 18px 20px;
+  }
+
+  /* HEADER */
+  header { text-align: center; padding: 0; position: relative; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--bark);
+    padding: 5px 11px 4px;
+    border: 1.5px solid var(--bark);
+    border-radius: 999px;
+    background: rgba(251, 246, 232, 0.85);
+    margin-bottom: 10px;
+    backdrop-filter: blur(4px);
+  }
+  .badge .pulse {
+    width: 6px; height: 6px;
+    background: #d83a3a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(216, 58, 58, 0.6);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(216, 58, 58, 0.6); }
+    70% { box-shadow: 0 0 0 7px rgba(216, 58, 58, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(216, 58, 58, 0); }
+  }
+
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    line-height: 0.92;
+    color: var(--leaf-deep);
+    font-size: 44px;
+    letter-spacing: -0.02em;
+    text-shadow: 0 1px 0 rgba(251, 246, 232, 0.5);
+  }
+  .brand .x {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--bark);
+    font-size: 28px;
+    display: inline-block;
+    transform: translateY(-5px);
+    margin: 0 3px;
+  }
+  .brand .second {
+    color: var(--bark-deep);
+  }
+
+  .tagline {
+    margin-top: 6px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--bark);
+  }
+
+  /* ===== COUNTDOWN — open ribbon style, no card background ===== */
+  .countdown {
+    margin-top: 14px;
+    text-align: center;
+    position: relative;
+  }
+  .countdown-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 13px;
+    color: #b8332d;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .countdown-label::before, .countdown-label::after {
+    content: "";
+    width: 30px; height: 1px;
+    background: #b8332d;
+    opacity: 0.45;
+  }
+  .countdown-label .hourglass {
+    font-style: normal;
+    font-size: 11px;
+  }
+  .timer-row {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+  }
+  .time-unit {
+    flex: 1;
+    max-width: 90px;
+    padding: 6px 4px 7px;
+    color: var(--leaf-deep);
+    position: relative;
+    background: transparent;
+    border: none;
+  }
+  .time-unit + .time-unit::before {
+    content: ":";
+    position: absolute;
+    left: -3px;
+    top: 8px;
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--leaf-deep);
+    opacity: 0.5;
+  }
+  .time-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--leaf-deep);
+    text-shadow: 0 1px 0 rgba(251, 246, 232, 0.6);
+  }
+  .time-unit-label {
+    margin-top: 2px;
+    font-size: 8px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--bark);
+    opacity: 0.85;
+  }
+
+  /* ===== HERO OFFER — coupon ticket style with notched edges ===== */
+  .offer-card {
+    position: relative;
+    background: var(--leaf-deep);
+    color: var(--cream);
+    padding: 14px 22px;
+    text-align: center;
+    margin-top: 14px;
+    margin-left: 8px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 1px rgba(251, 246, 232, 0.15),
+      0 4px 0 var(--palm-shadow);
+  }
+  /* Left and right notches — overlapping circles cut into ticket */
+  .offer-card::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    background: var(--bg-1);
+    border-radius: 50%;
+    box-shadow:
+      calc(100% + 16px + 16px) 0 0 var(--bg-1);
+  }
+  .offer-card::after {
+    /* perforation dashed border accent */
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed rgba(251, 246, 232, 0.25);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .offer-left {
+    text-align: right;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+  .offer-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.65;
+    margin-bottom: 2px;
+  }
+  .offer-number {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 0.95;
+    color: var(--cream);
+    letter-spacing: -0.04em;
+  }
+  .offer-right {
+    text-align: left;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    border-left: 1px dashed rgba(251, 246, 232, 0.35);
+    padding-left: 14px;
+  }
+  .offer-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .offer-sub {
+    margin-top: 5px;
+    font-size: 9px;
+    color: var(--cream);
+    opacity: 0.7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .offer-divider {
+    display: none;
+  }
+
+  /* ===== TRUST STRIP — inline row with vertical dividers, no cards ===== */
+  .trust-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin-top: 12px;
+    padding: 6px 0;
+    border-top: 1px solid rgba(91, 58, 30, 0.18);
+    border-bottom: 1px solid rgba(91, 58, 30, 0.18);
+  }
+  .trust-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 2px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    text-align: left;
+    position: relative;
+  }
+  .trust-item + .trust-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 1px;
+    background: rgba(91, 58, 30, 0.25);
+  }
+  .trust-item svg {
+    display: block;
+    margin: 0;
+    color: var(--leaf-deep);
+    flex: 0 0 auto;
+  }
+  .trust-item .t-head {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--leaf-deep);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .trust-item .t-sub {
+    display: none;
+  }
+
+  /* STEPS */
+  .steps-title {
+    text-align: center;
+    margin: 14px 0 8px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--leaf-deep);
+  }
+
+  .step {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    background: rgba(251, 246, 232, 0.88);
+    border: 1.5px solid var(--bark);
+    border-radius: 12px;
+    margin-bottom: 7px;
+    backdrop-filter: blur(4px);
+  }
+  .step-num {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--leaf-deep);
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 0 var(--palm-shadow);
+  }
+  .step-body { flex: 1; }
+  .step-head {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--leaf-deep);
+    line-height: 1.15;
+  }
+  .step-text {
+    font-size: 11.5px;
+    color: var(--bark-deep);
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+
+  /* LINK BOX (inline within step 1) */
+  .link-wrap {
+    margin-top: 6px;
+    background: var(--cream);
+    border: 1.5px solid var(--bark);
+    border-radius: 10px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .link-wrap:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--bark); }
+  .link-text {
+    flex: 1;
+    font-family: 'DM Sans', monospace;
+    font-size: 11px;
+    color: var(--leaf-deep);
+    font-weight: 500;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .copy-btn {
+    flex: 0 0 auto;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--cream);
+    background: var(--bark);
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .copy-btn.copied { background: var(--leaf-deep); }
+
+  /* CTA */
+  .cta {
+    display: block;
+    margin: 12px auto 0;
+    width: 100%;
+    background: var(--leaf-deep);
+    color: var(--cream);
+    border: 1.5px solid var(--palm-shadow);
+    border-radius: 999px;
+    padding: 13px 20px;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 3px 0 var(--palm-shadow);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .cta:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--palm-shadow); }
+  .cta .arrow { display: inline-block; margin-left: 5px; transition: transform 0.2s ease; }
+  .cta:hover .arrow { transform: translateX(4px); }
+
+  /* ===== BOTTOM SOCIAL PROOF (moved here) ===== */
+  .bottom-proof {
+    margin-top: 12px;
+    background: rgba(251, 246, 232, 0.78);
+    border: 1px solid var(--bark);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    backdrop-filter: blur(3px);
+  }
+  .proof-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .avatars { display: flex; }
+  .avatar {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cream);
+    margin-left: -6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 9px;
+  }
+  .avatar:first-child { margin-left: 0; }
+  .avatar.a1 { background: #c47a3d; }
+  .avatar.a2 { background: #4a8a9a; }
+  .avatar.a3 { background: #2f6b3b; }
+  .avatar.a4 { background: #8b5e34; }
+  .avatar.a5 { background: #b8a04e; }
+
+  .stars { color: #d4a14a; letter-spacing: 1px; font-size: 12px; }
+  .proof-text {
+    font-size: 11px;
+    color: var(--bark-deep);
+    font-style: italic;
+  }
+  .proof-text strong {
+    font-style: normal;
+    color: var(--leaf-deep);
+    font-weight: 700;
+  }
+  .ticker {
+    margin-top: 8px;
+    background: rgba(31, 77, 43, 0.08);
+    border: 1px dashed var(--leaf-mid);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    color: var(--leaf-deep);
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ticker .live-dot {
+    width: 5px; height: 5px;
+    background: #2f6b3b;
+    border-radius: 50%;
+    margin-right: 6px;
+    flex: 0 0 5px;
+    animation: pulse-green 1.6s infinite;
+  }
+  @keyframes pulse-green {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .ticker-text { transition: opacity 0.4s ease; }
+  .ticker-text.fade { opacity: 0; }
+
+  /* CERTIFICATION ROW */
+  .cert-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .cert {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 9px;
+    color: var(--leaf-deep);
+    padding: 3px 7px;
+    border: 1px solid var(--bark-soft);
+    border-radius: 5px;
+    background: var(--cream);
+    letter-spacing: 0.04em;
+  }
+  .cert.age {
+    background: var(--bark-deep);
+    color: var(--cream);
+    border-color: var(--bark-deep);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 9px;
+  }
+
+  /* footer */
+  footer {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bark);
+    line-height: 1.5;
+  }
+  footer .line2 {
+    margin-top: 3px;
+    font-size: 8px;
+    color: var(--bark-soft);
+    letter-spacing: 0.1em;
+    text-transform: none;
+    font-style: italic;
+  }
+
+  /* fade-in animation */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .anim { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) backwards; }
+  .d1 { animation-delay: 0.04s; }
+  .d2 { animation-delay: 0.12s; }
+  .d3 { animation-delay: 0.20s; }
+  .d4 { animation-delay: 0.28s; }
+  .d5 { animation-delay: 0.36s; }
+  .d6 { animation-delay: 0.44s; }
+  .d7 { animation-delay: 0.52s; }
+  .d8 { animation-delay: 0.60s; }
+
+  /* scene animations */
+  @keyframes wave-shift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-40px); }
+  }
+  .wave-anim { animation: wave-shift 6s linear infinite; }
+
+  @keyframes cloud-drift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(60px); }
+  }
+  .cloud-anim { animation: cloud-drift 40s linear infinite alternate; }
+
+  @keyframes sun-pulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; }
+  }
+  .sun-anim { animation: sun-pulse 4s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- ===== OCEAN / ISLAND BACKGROUND ===== -->
+<div class="scene">
+  <svg viewBox="0 0 440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe4bf"/>
+        <stop offset="40%" stop-color="#ffd09c"/>
+        <stop offset="75%" stop-color="#f5d8a8"/>
+        <stop offset="100%" stop-color="#f5efe0"/>
+      </linearGradient>
+      <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff0c8" stop-opacity="1"/>
+        <stop offset="50%" stop-color="#f0c477" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#e8b860" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8fc0c9"/>
+        <stop offset="50%" stop-color="#5a98a8"/>
+        <stop offset="100%" stop-color="#3a7282"/>
+      </linearGradient>
+      <linearGradient id="islandFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5a8a8a" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#3a6a7a" stop-opacity="0.55"/>
+      </linearGradient>
+      <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e6cf9a"/>
+        <stop offset="100%" stop-color="#c9a866"/>
+      </linearGradient>
+      <linearGradient id="palmLeaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5a8a3a"/>
+        <stop offset="100%" stop-color="#1f4d2b"/>
+      </linearGradient>
+      <linearGradient id="palmLeafDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2f6b3b"/>
+        <stop offset="100%" stop-color="#0d2818"/>
+      </linearGradient>
+    </defs>
+
+    <rect x="0" y="0" width="440" height="560" fill="url(#sky)"/>
+
+    <g class="sun-anim">
+      <circle cx="330" cy="160" r="180" fill="url(#sunGrad)"/>
+      <circle cx="330" cy="160" r="55" fill="#fff4d1" opacity="0.95"/>
+    </g>
+
+    <g opacity="0.55" class="cloud-anim">
+      <ellipse cx="80" cy="120" rx="48" ry="9" fill="#ffffff"/>
+      <ellipse cx="110" cy="115" rx="32" ry="7" fill="#ffffff"/>
+      <ellipse cx="200" cy="80" rx="38" ry="7" fill="#ffffff"/>
+      <ellipse cx="380" cy="240" rx="42" ry="8" fill="#ffffff"/>
+    </g>
+
+    <path d="M 0 470 Q 60 440 110 450 Q 170 432 230 448 Q 280 438 340 452 Q 400 444 440 458 L 440 480 L 0 480 Z" fill="url(#islandFar)"/>
+
+    <g opacity="0.45" fill="#2a5d4a">
+      <rect x="78" y="430" width="2" height="18"/>
+      <path d="M 79 430 Q 70 425 64 422 Q 73 426 79 430 Z"/>
+      <path d="M 79 430 Q 88 425 94 422 Q 85 426 79 430 Z"/>
+      <path d="M 79 430 Q 73 420 70 414 Q 78 422 79 430 Z"/>
+      <rect x="285" y="436" width="2" height="16"/>
+      <path d="M 286 436 Q 278 432 273 430 Q 280 433 286 436 Z"/>
+      <path d="M 286 436 Q 294 432 299 430 Q 292 433 286 436 Z"/>
+      <path d="M 286 436 Q 281 428 279 423 Q 285 430 286 436 Z"/>
+    </g>
+
+    <rect x="0" y="475" width="440" height="220" fill="url(#ocean)"/>
+
+    <g opacity="0.5">
+      <ellipse cx="330" cy="500" rx="80" ry="3" fill="#fff4d1"/>
+      <ellipse cx="330" cy="510" rx="70" ry="2" fill="#fff4d1"/>
+      <ellipse cx="330" cy="522" rx="55" ry="2" fill="#fff4d1"/>
+      <ellipse cx="330" cy="535" rx="42" ry="1.5" fill="#fff4d1"/>
+      <ellipse cx="330" cy="550" rx="30" ry="1.5" fill="#fff4d1"/>
+    </g>
+
+    <g class="wave-anim" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.5">
+      <path d="M -50 540 Q 0 535 50 540 T 150 540 T 250 540 T 350 540 T 500 540"/>
+      <path d="M -50 570 Q 0 565 50 570 T 150 570 T 250 570 T 350 570 T 500 570"/>
+      <path d="M -50 600 Q 0 595 50 600 T 150 600 T 250 600 T 350 600 T 500 600"/>
+      <path d="M -50 635 Q 0 630 50 635 T 150 635 T 250 635 T 350 635 T 500 635"/>
+    </g>
+
+    <path d="M 0 680 Q 80 650 180 660 Q 280 645 380 660 Q 420 655 440 670 L 440 900 L 0 900 Z" fill="url(#sandGrad)"/>
+
+    <path d="M 0 680 Q 80 670 180 678 Q 280 665 380 678 Q 420 673 440 685" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7"/>
+    <path d="M 0 690 Q 80 682 180 688 Q 280 678 380 688 Q 420 685 440 695" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.5"/>
+
+    <!-- Left palm -->
+    <g transform="translate(40, 690)">
+      <path d="M 0 0 Q -2 -60 -8 -120 Q -12 -180 -18 -240" stroke="#5b3a1e" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M 0 0 Q -2 -60 -8 -120 Q -12 -180 -18 -240" stroke="#3a2412" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <circle cx="-20" cy="-238" r="5" fill="#5b3a1e"/>
+      <circle cx="-14" cy="-236" r="5" fill="#3a2412"/>
+      <g transform="translate(-18, -240)">
+        <path d="M 0 0 Q -30 -10 -55 -5 Q -40 -22 -10 -8 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q -40 -25 -70 -35 Q -45 -42 -8 -12 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q -20 -35 -28 -65 Q -10 -42 -4 -10 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q 10 -38 18 -68 Q 8 -42 2 -8 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q 30 -28 60 -32 Q 40 -42 8 -10 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q 35 -10 65 -2 Q 42 -22 10 -6 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q 25 12 50 22 Q 30 8 8 -2 Z" fill="url(#palmLeaf)"/>
+      </g>
+    </g>
+
+    <!-- Right palm -->
+    <g transform="translate(400, 700)">
+      <path d="M 0 0 Q 4 -60 12 -120 Q 18 -180 26 -260" stroke="#5b3a1e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M 0 0 Q 4 -60 12 -120 Q 18 -180 26 -260" stroke="#3a2412" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <circle cx="22" cy="-258" r="5" fill="#5b3a1e"/>
+      <circle cx="29" cy="-256" r="5" fill="#3a2412"/>
+      <g transform="translate(26, -260)">
+        <path d="M 0 0 Q 32 -12 60 -8 Q 42 -25 12 -10 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q 42 -28 75 -38 Q 48 -45 10 -14 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q 22 -38 30 -68 Q 12 -45 4 -12 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q -12 -40 -20 -70 Q -10 -44 -4 -10 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q -32 -30 -62 -34 Q -42 -44 -10 -12 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q -38 -12 -68 -4 Q -45 -24 -12 -8 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q -28 14 -55 24 Q -32 10 -10 -2 Z" fill="url(#palmLeaf)"/>
+      </g>
+    </g>
+
+    <!-- Small center palm -->
+    <g transform="translate(225, 720)" opacity="0.85">
+      <path d="M 0 0 Q 1 -40 4 -80 Q 7 -120 10 -160" stroke="#5b3a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g transform="translate(10, -160)">
+        <path d="M 0 0 Q -22 -8 -42 -4 Q -30 -18 -8 -6 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q 22 -8 42 -4 Q 30 -18 8 -6 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q -8 -25 -12 -48 Q -4 -28 -2 -8 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q 8 -25 12 -48 Q 4 -28 2 -8 Z" fill="url(#palmLeafDark)"/>
+        <path d="M 0 0 Q -25 8 -45 18 Q -28 4 -8 -2 Z" fill="url(#palmLeaf)"/>
+        <path d="M 0 0 Q 25 8 45 18 Q 28 4 8 -2 Z" fill="url(#palmLeafDark)"/>
+      </g>
+    </g>
+
+    <g fill="#b8954a" opacity="0.5">
+      <circle cx="60" cy="780" r="1"/>
+      <circle cx="120" cy="800" r="1"/>
+      <circle cx="180" cy="790" r="1"/>
+      <circle cx="240" cy="810" r="1"/>
+      <circle cx="300" cy="795" r="1"/>
+      <circle cx="360" cy="815" r="1"/>
+      <circle cx="80" cy="830" r="1"/>
+      <circle cx="160" cy="840" r="1"/>
+      <circle cx="280" cy="855" r="1"/>
+      <circle cx="380" cy="845" r="1"/>
+    </g>
+
+    <g transform="translate(150, 825)" fill="#f5e6c8" stroke="#c9a866" stroke-width="0.5">
+      <path d="M 0 0 Q -4 -6 0 -10 Q 4 -6 0 0 Z"/>
+      <line x1="0" y1="-10" x2="0" y2="-1" stroke="#c9a866" stroke-width="0.3"/>
+      <line x1="-2" y1="-7" x2="0" y2="-1" stroke="#c9a866" stroke-width="0.3"/>
+      <line x1="2" y1="-7" x2="0" y2="-1" stroke="#c9a866" stroke-width="0.3"/>
+    </g>
+  </svg>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <span class="badge anim d1"><span class="pulse"></span>Live · Official Promotion</span>
+    <h1 class="brand anim d2">
+      Jeffrey<span class="x">×</span><span class="second">AceBet</span>
+    </h1>
+    <p class="tagline anim d2">— a tropical welcome awaits —</p>
+  </header>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown anim d3">
+    <div class="countdown-label"><span class="hourglass">⏳</span> Offer expires in</div>
+    <div class="timer-row">
+      <div class="time-unit">
+        <div class="time-num" id="hh">00</div>
+        <div class="time-unit-label">hrs</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-num" id="mm">00</div>
+        <div class="time-unit-label">min</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-num" id="ss">00</div>
+        <div class="time-unit-label">sec</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact offer card -->
+  <div class="offer-card anim d3">
+    <div class="offer-left">
+      <div class="offer-eyebrow">★ Exclusive ★</div>
+      <div class="offer-number">20</div>
+    </div>
+    <div class="offer-divider"></div>
+    <div class="offer-right">
+      <div class="offer-label">free spins</div>
+      <div class="offer-sub">no deposit · new players</div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="trust-strip anim d4">
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div class="t-head">Licensed</div>
+      <div class="t-sub">regulated</div>
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <div class="t-head">Secure</div>
+      <div class="t-sub">SSL</div>
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <div class="t-head">Verified</div>
+      <div class="t-sub">official</div>
+    </div>
+  </div>
+
+  <h2 class="steps-title anim d4">Three easy steps</h2>
+
+  <div class="step anim d5">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-head">Copy the link</div>
+      <div class="link-wrap" id="linkBox" role="button" aria-label="Copy link">
+        <span class="link-text" id="linkText">shorturl.at/4GJtp</span>
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step anim d6">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-head">Open in your browser</div>
+      <div class="step-text">Paste into Safari, Chrome, or any browser.</div>
+    </div>
+  </div>
+
+  <div class="step anim d6">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-head">Claim 20 free spins</div>
+      <div class="step-text">Register on AceBet — spins land instantly.</div>
+    </div>
+  </div>
+
+  <a href="#" class="cta anim d7" id="ctaBtn">
+    Claim My Spins <span class="arrow">→</span>
+  </a>
+
+  <!-- BOTTOM SOCIAL PROOF -->
+  <div class="bottom-proof anim d8">
+    <div class="proof-row">
+      <div class="avatars">
+        <div class="avatar a1">M</div>
+        <div class="avatar a2">J</div>
+        <div class="avatar a3">S</div>
+        <div class="avatar a4">A</div>
+        <div class="avatar a5">+</div>
+      </div>
+      <span class="stars">★★★★★</span>
+    </div>
+    <div class="proof-text"><strong>12,847 players</strong> claimed this week</div>
+    <div class="ticker">
+      <span class="live-dot"></span>
+      <span class="ticker-text" id="ticker">Marcus T. just claimed · 2 min ago</span>
+    </div>
+    <div class="cert-row">
+      <div class="cert age">18+</div>
+      <div class="cert">eCOGRA</div>
+      <div class="cert">SSL · 256</div>
+      <div class="cert">GamCare</div>
+    </div>
+  </div>
+
+  <footer class="anim d8">
+    18+ · play responsibly · t&amp;c apply
+    <div class="line2">Jeffrey × AceBet · official partner promotion</div>
+  </footer>
+
+</div>
+
+<script>
+  const FULL_LINK = "https://shorturl.at/4GJtp";
+
+  /* COUNTDOWN — resets daily at midnight local time */
+  const hhEl = document.getElementById('hh');
+  const mmEl = document.getElementById('mm');
+  const ssEl = document.getElementById('ss');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function tick() {
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setHours(24, 0, 0, 0);
+    let diff = Math.max(0, Math.floor((tomorrow - now) / 1000));
+    const h = Math.floor(diff / 3600); diff -= h * 3600;
+    const m = Math.floor(diff / 60); diff -= m * 60;
+    hhEl.textContent = pad(h);
+    mmEl.textContent = pad(m);
+    ssEl.textContent = pad(diff);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* LIVE TICKER */
+  const tickerEl = document.getElementById('ticker');
+  const names = [
+    'Marcus T.', 'Sofia R.', 'Jake L.', 'Ava M.', 'Diego S.',
+    'Emma K.', 'Liam B.', 'Noah P.', 'Mia C.', 'Lucas D.',
+    'Olivia J.', 'Ethan W.', 'Isabella H.', 'Mason G.'
+  ];
+  let idx = 0;
+  function rotateTicker() {
+    tickerEl.classList.add('fade');
+    setTimeout(() => {
+      idx = (idx + 1) % names.length;
+      const minsAgo = Math.floor(Math.random() * 8) + 1;
+      tickerEl.textContent = `${names[idx]} just claimed · ${minsAgo} min ago`;
+      tickerEl.classList.remove('fade');
+    }, 400);
+  }
+  setInterval(rotateTicker, 3500);
+
+  /* COPY LINK */
+  const linkBox = document.getElementById('linkBox');
+  const copyBtn = document.getElementById('copyBtn');
+  const ctaBtn = document.getElementById('ctaBtn');
+
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(FULL_LINK).then(showCopied).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea');
+    ta.value = FULL_LINK;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showCopied(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  function showCopied() {
+    copyBtn.textContent = 'Copied ✓';
+    copyBtn.classList.add('copied');
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy';
+      copyBtn.classList.remove('copied');
+    }, 1800);
+  }
+
+  linkBox.addEventListener('click', copyLink);
+  ctaBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    copyLink();
+  });
+</script>
+
+</body>
+</html>
