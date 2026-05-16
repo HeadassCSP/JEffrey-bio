@@ -1,0 +1,7 @@
+{
+  "name": "jeffrey-acebet-landing",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx serve -s . -l $PORT"
+  }
+}
